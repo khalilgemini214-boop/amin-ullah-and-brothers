@@ -513,7 +513,7 @@ html[dir="rtl"] .fbar{flex-direction:row-reverse;}
     <div class="fr2 mt3">
       <div class="fg"><label class="fl">Amount</label><input type="number" class="fc" id="ep-amt" step="any"/></div>
       <div class="fg"><label class="fl">Method</label>
-        <select class="fc" id="ep-method"><option>Cash</option><option>Bank</option><option>EasyPaisa</option><option>JazzCash</option><option>Other</option></select>
+        <select class="fc" id="ep-method"><option>Bank</option><option>Cash</option><option>EasyPaisa</option><option>JazzCash</option><option>Other</option></select>
       </div>
     </div>
     <div class="fr2 mt3">
@@ -1588,7 +1588,7 @@ function renderPays(){
         <div class="fg"><label class="fl">Amount</label>
           <input type="number" class="fc" id="np-amt" placeholder="0.00" step="any"/></div>
         <div class="fg"><label class="fl">Method</label>
-          <select class="fc" id="np-method"><option>Cash</option><option>Bank</option><option>EasyPaisa</option><option>JazzCash</option><option>Other</option></select></div>
+          <select class="fc" id="np-method"><option>Bank</option><option>Cash</option><option>EasyPaisa</option><option>JazzCash</option><option>Other</option></select></div>
         <div class="fg"><label class="fl">Party (opt)</label>
           ${custAutoHTML('np-party-input','np-party','np-party-drop','')}</div>
         <div class="fg"><label class="fl">Date</label>
@@ -1660,7 +1660,7 @@ function buildPayCards(pays){
       </div>
       <div class="amts">
         <div class="amt ${isRecv?'credit':'debit'}">${isRecv?'+':'−'}${fmt(p.amount)} <span class="cur">${p.currency||'PKR'}</span></div>
-        <div class="method-tag">${esc(p.method||'Cash')}</div>
+        <div class="method-tag">${esc(p.method||'Bank')}</div>
       </div>
     </div>`;
   }).join('');
@@ -1670,7 +1670,7 @@ async function savePayment(){
   const customerId=document.getElementById('np-cust')?.value||'';
   const currency=document.getElementById('np-curr')?.value||'PKR';
   const amount=parseFloat(document.getElementById('np-amt')?.value)||0;
-  const method=document.getElementById('np-method')?.value||'Cash';
+  const method=document.getElementById('np-method')?.value||'Bank';
   const partyId=document.getElementById('np-party')?.value||null;
   const date=document.getElementById('np-date')?.value||today();
   const notes=document.getElementById('np-notes')?.value.trim()||'';
@@ -1706,7 +1706,7 @@ function openEditPay(id){
   document.getElementById('ep-party-input').value=epParty?esc(epParty.name):'';
   document.getElementById('ep-party').value=p.partyId||'';
   document.getElementById('ep-amt').value=p.amount||'';
-  document.getElementById('ep-method').value=p.method||'Cash';
+  document.getElementById('ep-method').value=p.method||'Bank';
   document.getElementById('ep-date').value=p.date||today();
   document.getElementById('ep-notes').value=p.notes||'';
   setTimeout(()=>setEpDir(epDir),30);
@@ -1908,19 +1908,19 @@ function renderLedgerSection(){
       if(e.customerId===custId){
         if(e.direction==='received'){
           delta=+amt;
-          desc=e.partyId?`Received (to Party) – ${e.method||'Cash'}`:`Payment received – ${e.method||'Cash'}`;
+          desc=e.partyId?`Received (to Party) – ${e.method||'Bank'}`:`Payment received – ${e.method||'Bank'}`;
         } else {
           delta=-amt;
-          desc=e.partyId?`Paid (from Party) – ${e.method||'Cash'}`:`We paid customer – ${e.method||'Cash'}`;
+          desc=e.partyId?`Paid (from Party) – ${e.method||'Bank'}`:`We paid customer – ${e.method||'Bank'}`;
         }
       } else if(e.partyId===custId){
         const fromCust = S.customers.find(cx=>cx.id===e.customerId)?.name||'Unknown';
         if(e.direction==='received'){
           delta=-amt;
-          desc=`Debited via ${fromCust} – ${e.method||'Cash'}`;
+          desc=`Debited via ${fromCust} – ${e.method||'Bank'}`;
         } else {
           delta=+amt;
-          desc=`Deposited via ${fromCust} – ${e.method||'Cash'}`;
+          desc=`Deposited via ${fromCust} – ${e.method||'Bank'}`;
         }
       }
     }
@@ -2119,7 +2119,7 @@ function exportLedgerPDF(){
     }else{
       const amt=parseFloat(e.amount)||0;
       if(e.customerId===c.id){
-        desc=e.partyId?(e.direction==='paid'?`We paid (from Party)`:`Received (to Party)`):(e.direction==='paid'?`We paid – ${e.method||'Cash'}`:`Received – ${e.method||'Cash'}`);
+        desc=e.partyId?(e.direction==='paid'?`We paid (from Party)`:`Received (to Party)`):(e.direction==='paid'?`We paid – ${e.method||'Bank'}`:`Received – ${e.method||'Bank'}`);
         delta=e.direction==='received'?+amt:-amt;
       } else if(e.partyId===c.id){
         const fromCust=S.customers.find(cx=>cx.id===e.customerId)?.name||'Unknown';
