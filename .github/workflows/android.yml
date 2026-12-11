@@ -7,10 +7,12 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: android-latest
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -67,6 +69,13 @@ jobs:
         run: npm run build:web
         env:
           GITHUB_RUN_NUMBER: ${{ github.run_number }}
+
+      - name: Upload web build for Pages
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: www
+          if-no-files-found: error
 
       - name: Sync Capacitor
         run: npx cap sync android
@@ -155,3 +164,29 @@ jobs:
             dist/update.json
           preserve_order: true
           fail_on_unmatched_files: true
+
+  pages:
+    name: Deploy web app
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download web build
+        uses: actions/download-artifact@v4
+        with:
+          name: web-build
+          path: www
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

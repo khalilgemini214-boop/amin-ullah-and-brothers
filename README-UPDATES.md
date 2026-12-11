@@ -114,6 +114,16 @@ Open **Actions → Build Android APK → latest run → Artifacts** and download
 `AminBrothers-v…`, or open **Releases → latest** and download `app.apk`.
 Transfer it to the phone and install it (allow "install unknown apps").
 
+## Browser version
+
+Every push also deploys the built web app to GitHub Pages:
+
+https://khalilgemini214-boop.github.io/amin-ullah-and-brothers/
+
+It is built from the same `www` bundle and the same build number as the APK
+release. Local storage is per browser origin, so the first time you open the
+Pages URL use **Backup → Sync from Cloud** to pull existing Firestore data.
+
 ## Releasing updates
 
 ### Web-only change (most changes)
